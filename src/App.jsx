@@ -248,6 +248,25 @@ export default function ProcessMind() {
     setMenuOpen(false);
   };
 
+  const [form, setForm] = useState({ name: "", email: "", org: "", problem: "" });
+  const setField = (k) => (e) => setForm(f => ({ ...f, [k]: e.target.value }));
+
+  const sendRequest = () => {
+    const subject = form.org.trim()
+      ? `Discovery Call Request — ${form.org.trim()}`
+      : "Discovery Call Request";
+    const body = [
+      `Name: ${form.name.trim()}`,
+      `Email: ${form.email.trim()}`,
+      `Organization: ${form.org.trim()}`,
+      "",
+      "Problem:",
+      form.problem.trim(),
+    ].join("\r\n");
+    window.location.href =
+      `mailto:info@theprocessmind.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
   return (
     <div style={{ background: "var(--pm-bg)", minHeight: "100vh", color: "var(--pm-text)", fontFamily: "var(--pm-body)" }}>
       <style>{`
@@ -644,24 +663,24 @@ export default function ProcessMind() {
             <Reveal delay={0.15}>
               <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
                 {[
-                  { label: "Your name", type: "text", placeholder: "Name" },
-                  { label: "Email address", type: "email", placeholder: "you@organization.com" },
-                  { label: "Organization", type: "text", placeholder: "Company or department" },
+                  { key: "name",  label: "Your name",     type: "text",  placeholder: "Name" },
+                  { key: "email", label: "Email address", type: "email", placeholder: "you@organization.com" },
+                  { key: "org",   label: "Organization",  type: "text",  placeholder: "Company or department" },
                 ].map(f => (
-                  <div key={f.label}>
-                    <label style={{ fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--pm-muted)", fontFamily: "var(--pm-mono)", marginBottom: 6, display: "block" }}>{f.label}</label>
-                    <input type={f.type} placeholder={f.placeholder} className="pm-input" />
+                  <div key={f.key}>
+                    <label htmlFor={`pm-${f.key}`} style={{ fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--pm-muted)", fontFamily: "var(--pm-mono)", marginBottom: 6, display: "block" }}>{f.label}</label>
+                    <input id={`pm-${f.key}`} type={f.type} placeholder={f.placeholder} className="pm-input" value={form[f.key]} onChange={setField(f.key)} />
                   </div>
                 ))}
                 <div>
-                  <label style={{ fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--pm-muted)", fontFamily: "var(--pm-mono)", marginBottom: 6, display: "block" }}>
+                  <label htmlFor="pm-problem" style={{ fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--pm-muted)", fontFamily: "var(--pm-mono)", marginBottom: 6, display: "block" }}>
                     Describe the problem
                   </label>
-                  <textarea rows={5} placeholder="What's broken? What's it costing you? How long has it been this way?" className="pm-input" style={{ resize: "vertical" }} />
+                  <textarea id="pm-problem" rows={5} placeholder="What's broken? What's it costing you? How long has it been this way?" className="pm-input" style={{ resize: "vertical" }} value={form.problem} onChange={setField("problem")} />
                 </div>
                 <button
                   className="btn-primary"
-                  onClick={() => window.location.href = "mailto:info@theprocessmind.com?subject=Discovery Call Request&body=Name: %0AOrganization: %0AProblem: "}
+                  onClick={sendRequest}
                 >
                   Request a discovery call
                 </button>

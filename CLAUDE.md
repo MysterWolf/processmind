@@ -64,7 +64,7 @@ Source of v2: ~/Downloads/ProcessMind/ProcessMind_v2.jsx (that file still contai
 7. Engagements — 4 use-case cards, 2x2 grid
 8. About — approach/deliverable/industries grid (no pricing) + CTA
 9. CTA band — "Tell us what's broken. We'll handle the rest."
-10. Contact — form (inputs not wired) + button → mailto:info@theprocessmind.com
+10. Contact — form (name/email/org/problem, controlled inputs) → button builds mailto:info@theprocessmind.com with fields in subject/body (encodeURIComponent; no validation)
 
 ## Intro Page Sections (src/Intro.jsx)
 1. Hero — "Your processes are costing you more than you think." + pill tags
@@ -97,7 +97,6 @@ Source of v2: ~/Downloads/ProcessMind/ProcessMind_v2.jsx (that file still contai
 
 ## Pending Work
 1. Verify info@theprocessmind.com receives mail (both pages now route there)
-2. Wire contact form inputs into the mailto body (currently ignored)
 4. Add real case studies to main site as engagements complete
 5. Add testimonials section when client feedback is available
 
@@ -113,6 +112,7 @@ ProcessMind LLC is a single-member LLC owned solely by Phil Fenton. Any partner 
 - Intro page restyled to match v2 (palette, fonts, badge, footer)
 - Contact email switched to info@theprocessmind.com on both pages
 - Fixed intro "Full site" links (were /processmind/, now #/)
+- Contact form inputs wired into the mailto subject/body
 
 ### June 2026
 - Removed all explicit pricing from site (discovery fees, build costs, retainer amounts) — pricing is never on the site, it comes up in conversation
