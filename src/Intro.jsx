@@ -84,7 +84,7 @@ function ModeCard({ mode, index }) {
           {mode.tag}
         </div>
         <div style={{
-          fontFamily: "var(--pm-serif)", fontSize: 22, fontWeight: 600,
+          fontSize: 20, fontWeight: 600,
           color: "var(--pm-text)", lineHeight: 1.25, marginBottom: 14,
           letterSpacing: "-0.01em",
         }}>{mode.h3}</div>
@@ -92,8 +92,8 @@ function ModeCard({ mode, index }) {
           {mode.body}
         </div>
         <div style={{
-          fontStyle: "italic", fontSize: 14, color: "var(--pm-gold)",
-          fontFamily: "var(--pm-serif)", lineHeight: 1.4,
+          fontSize: 13, fontWeight: 500, color: "var(--pm-gold)",
+          lineHeight: 1.5,
         }}>{mode.tagline}</div>
       </div>
     </div>
@@ -151,9 +151,9 @@ function StepRow({ s, index }) {
           letterSpacing: "0.1em", paddingTop: 3, transition: "color 0.2s",
         }}>{s.n}</div>
         <div style={{
-          fontFamily: "var(--pm-serif)", fontSize: 20, fontWeight: 600,
+          fontSize: 15, fontWeight: 600,
           color: hov ? "var(--pm-gold)" : "var(--pm-text)",
-          transition: "color 0.2s", letterSpacing: "0.01em",
+          transition: "color 0.2s", letterSpacing: "-0.01em",
         }}>{s.name}</div>
         <div style={{ fontSize: 14, color: "var(--pm-muted)", lineHeight: 1.7, fontWeight: 300 }}>
           {s.desc}
@@ -173,33 +173,32 @@ export default function Intro() {
   }, []);
 
   const book = () => {
-    window.location.href = "mailto:info@mysterwolf.studio?subject=First Session Request — ProcessMind&body=Name: %0AOrganization: %0AWhat's broken: ";
+    window.location.href = "mailto:info@theprocessmind.com?subject=First Session Request — ProcessMind&body=Name: %0AOrganization: %0AWhat's broken: ";
   };
 
   return (
     <div style={{ background: "var(--pm-bg)", minHeight: "100vh", color: "var(--pm-text)", fontFamily: "var(--pm-body)" }}>
       <style>{`
         :root {
-          --pm-bg:           #0A0C12;
-          --pm-surface:      #0F1219;
-          --pm-surface-hover:#141820;
-          --pm-dark:         #060809;
-          --pm-text:         #E8E6E0;
-          --pm-text-mid:     #B8B4AC;
-          --pm-muted:        #6A6860;
+          --pm-bg:           #F7F6F3;   /* MWS off-white — matches v2 homepage */
+          --pm-surface:      #EFEEE9;
+          --pm-surface-hover:#E5E3DC;
+          --pm-dark:         #E8E6DF;
+          --pm-text:         #111009;
+          --pm-text-mid:     #3A3830;
+          --pm-muted:        #6B6760;
           --pm-gold:         #C4A962;
-          --pm-gold-dim:     #C4A96244;
-          --pm-gold-light:   #D4BC78;
-          --pm-border:       #1E2230;
-          --pm-border-mid:   #2A2E40;
-          --pm-serif:        'Cormorant Garamond', Georgia, serif;
-          --pm-body:         'DM Sans', system-ui, sans-serif;
+          --pm-gold-dim:     #C4A96240;
+          --pm-border:       #DDDAD2;
+          --pm-border-mid:   #CFCBC1;
+          --pm-body:         'Inter', system-ui, sans-serif;
           --pm-mono:         'DM Mono', monospace;
         }
 
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
         * { box-sizing: border-box; margin: 0; padding: 0; }
         html { scroll-behavior: smooth; }
+        body { background: var(--pm-bg); }
         ::-webkit-scrollbar { width: 3px; }
         ::-webkit-scrollbar-track { background: var(--pm-bg); }
         ::-webkit-scrollbar-thumb { background: var(--pm-border-mid); }
@@ -209,8 +208,8 @@ export default function Intro() {
         .nb { font-size: 11px; color: var(--pm-muted); cursor: pointer; background: none; border: none; font-family: var(--pm-mono); letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.15s; padding: 0; text-decoration: none; display: inline-block; }
         .nb:hover { color: var(--pm-text); }
 
-        .bp { background: var(--pm-gold); color: #0A0C12; border: none; padding: 14px 32px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; font-family: var(--pm-mono); font-weight: 500; transition: background 0.2s, transform 0.15s; }
-        .bp:hover { background: var(--pm-gold-light); transform: translateY(-1px); }
+        .bp { background: var(--pm-gold); color: #111009; border: none; padding: 14px 32px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; font-family: var(--pm-mono); font-weight: 500; transition: opacity 0.2s, transform 0.15s; }
+        .bp:hover { opacity: 0.88; transform: translateY(-1px); }
 
         .bg { background: transparent; color: var(--pm-text); border: 1px solid var(--pm-border-mid); padding: 14px 32px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; font-family: var(--pm-mono); transition: border-color 0.2s, transform 0.15s; text-decoration: none; display: inline-block; }
         .bg:hover { border-color: var(--pm-gold-dim); transform: translateY(-1px); }
@@ -227,7 +226,7 @@ export default function Intro() {
 
         @media (max-width: 720px) {
           .sec { padding: 0 24px; }
-          .h1i { font-size: clamp(52px, 12vw, 80px) !important; }
+          .h1i { font-size: clamp(36px, 10vw, 56px) !important; }
           .tc { grid-template-columns: 1fr !important; gap: 48px !important; }
           .gc { grid-template-columns: 1fr !important; }
           .sg3 { grid-template-columns: 1fr !important; }
@@ -242,28 +241,28 @@ export default function Intro() {
       {/* ── Nav ── */}
       <nav style={{
         position: "fixed", top: 0, left: 0, right: 0, zIndex: 100,
-        background: scrolled ? "rgba(10,12,18,0.92)" : "transparent",
+        background: scrolled ? "rgba(247,246,243,0.96)" : "transparent",
         backdropFilter: scrolled ? "blur(20px)" : "none",
         borderBottom: scrolled ? "1px solid var(--pm-border)" : "1px solid transparent",
         transition: "all 0.3s ease",
         padding: "0 48px", display: "flex", alignItems: "center", justifyContent: "space-between", height: 68,
       }}>
-        <a href="/processmind/" style={{ display: "flex", alignItems: "center", gap: 14, textDecoration: "none" }}>
+        <a href="#/" style={{ display: "flex", alignItems: "center", gap: 14, textDecoration: "none" }}>
           <div style={{
             width: 36, height: 36, borderRadius: "50%",
-            background: "var(--pm-bg)", border: "1.5px solid var(--pm-gold)",
-            boxShadow: "0 0 0 1px var(--pm-bg), 0 0 0 3px var(--pm-gold-dim)",
+            background: "var(--pm-dark)", border: "1.5px solid var(--pm-gold)",
+            boxShadow: "0 0 0 1px var(--pm-bg), 0 0 0 2.5px rgba(196,169,98,0.25)",
             display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
           }}>
-            <span style={{ fontFamily: "Georgia, serif", fontSize: 11, fontWeight: 700, color: "var(--pm-text)", letterSpacing: "-0.5px" }}>mws</span>
+            <span style={{ fontFamily: "Georgia, serif", fontSize: 10, fontWeight: 700, color: "var(--pm-text)", letterSpacing: "-0.5px" }}>PM</span>
           </div>
           <div>
-            <div style={{ fontFamily: "var(--pm-serif)", fontWeight: 600, fontSize: 16, letterSpacing: "0.04em", color: "var(--pm-text)", lineHeight: 1 }}>ProcessMind</div>
+            <div style={{ fontSize: 14, fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--pm-text)", lineHeight: 1.1 }}>ProcessMind</div>
             <div style={{ fontSize: 9, letterSpacing: "0.2em", color: "var(--pm-gold)", textTransform: "uppercase", fontFamily: "var(--pm-mono)", marginTop: 2 }}>LLC</div>
           </div>
         </a>
         <div className="nl" style={{ display: "flex", gap: 36, alignItems: "center" }}>
-          <a href="/processmind/" className="nb">← Full site</a>
+          <a href="#/" className="nb">← Full site</a>
           <button className="bp" style={{ padding: "9px 22px", fontSize: 10 }} onClick={book}>
             Book a session
           </button>
@@ -293,14 +292,14 @@ export default function Intro() {
           </div>
           <div style={{ opacity: 0, animation: "fU 0.9s ease 0.2s forwards" }}>
             <h1 className="h1i" style={{
-              fontFamily: "var(--pm-serif)", fontWeight: 300,
-              fontSize: "clamp(56px, 7.5vw, 96px)",
-              lineHeight: 1.0, letterSpacing: "-0.03em",
+              fontWeight: 700,
+              fontSize: "clamp(44px, 5.5vw, 72px)",
+              lineHeight: 1.08, letterSpacing: "-0.03em",
               color: "var(--pm-text)", maxWidth: 820, marginBottom: 36,
             }}>
               Your processes are<br />
               costing you more<br />
-              <em style={{ fontStyle: "italic", color: "var(--pm-gold)" }}>than you think.</em>
+              <span style={{ color: "var(--pm-gold)", fontWeight: 400 }}>than you think.</span>
             </h1>
           </div>
           <div style={{ opacity: 0, animation: "fU 0.8s ease 0.36s forwards", marginBottom: 32 }}>
@@ -325,7 +324,7 @@ export default function Intro() {
           <Reveal>
             <div style={{ marginBottom: 48 }}>
               <div className="el">Two modes of engagement</div>
-              <h2 style={{ fontFamily: "var(--pm-serif)", fontWeight: 300, fontSize: 44, letterSpacing: "-0.02em", color: "var(--pm-text)", lineHeight: 1 }}>
+              <h2 style={{ fontWeight: 700, fontSize: 40, letterSpacing: "-0.025em", color: "var(--pm-text)", lineHeight: 1 }}>
                 What we do
               </h2>
             </div>
@@ -343,7 +342,7 @@ export default function Intro() {
             <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", marginBottom: 48, flexWrap: "wrap", gap: 16 }}>
               <div>
                 <div className="el">The methodology</div>
-                <h2 style={{ fontFamily: "var(--pm-serif)", fontWeight: 300, fontSize: 44, letterSpacing: "-0.02em", color: "var(--pm-text)", lineHeight: 1 }}>
+                <h2 style={{ fontWeight: 700, fontSize: 40, letterSpacing: "-0.025em", color: "var(--pm-text)", lineHeight: 1 }}>
                   Seven steps. Every engagement.
                 </h2>
               </div>
@@ -364,7 +363,7 @@ export default function Intro() {
           <Reveal>
             <div style={{ marginBottom: 48 }}>
               <div className="el">Real result</div>
-              <h2 style={{ fontFamily: "var(--pm-serif)", fontWeight: 300, fontSize: 44, letterSpacing: "-0.02em", color: "var(--pm-text)", lineHeight: 1 }}>
+              <h2 style={{ fontWeight: 700, fontSize: 40, letterSpacing: "-0.025em", color: "var(--pm-text)", lineHeight: 1 }}>
                 What one session actually produced.
               </h2>
             </div>
@@ -373,7 +372,7 @@ export default function Intro() {
             <div style={{ border: "1px solid var(--pm-gold-dim)", background: "var(--pm-surface)", padding: "48px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 16, marginBottom: 24 }}>
                 <div>
-                  <div style={{ fontFamily: "var(--pm-serif)", fontSize: 22, fontWeight: 600, color: "var(--pm-text)", marginBottom: 4 }}>
+                  <div style={{ fontSize: 20, fontWeight: 600, color: "var(--pm-text)", marginBottom: 4, letterSpacing: "-0.01em" }}>
                     Telecom Infrastructure PM
                   </div>
                   <div style={{ fontSize: 11, color: "var(--pm-muted)", fontFamily: "var(--pm-mono)", letterSpacing: "0.08em", textTransform: "uppercase" }}>
@@ -402,7 +401,7 @@ export default function Intro() {
                     borderLeft: "1px solid var(--pm-border)",
                   }}>
                     <div style={{
-                      fontFamily: "var(--pm-serif)", fontSize: 52, fontWeight: 300,
+                      fontSize: 48, fontWeight: 700,
                       color: "var(--pm-gold)", lineHeight: 1, marginBottom: 12,
                       letterSpacing: "-0.02em",
                     }}>{n}</div>
@@ -417,8 +416,7 @@ export default function Intro() {
 
               <div style={{ borderLeft: "2px solid var(--pm-gold)", paddingLeft: 24 }}>
                 <p style={{
-                  fontFamily: "var(--pm-serif)", fontStyle: "italic", fontSize: 20,
-                  color: "var(--pm-text-mid)", lineHeight: 1.6, fontWeight: 300,
+                  fontSize: 18, color: "var(--pm-text-mid)", lineHeight: 1.6, fontWeight: 400,
                 }}>
                   "She came in managing projects. She left with a system."
                 </p>
@@ -435,7 +433,7 @@ export default function Intro() {
             <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", marginBottom: 48, flexWrap: "wrap", gap: 16 }}>
               <div>
                 <div className="el">What to expect</div>
-                <h2 style={{ fontFamily: "var(--pm-serif)", fontWeight: 300, fontSize: 44, letterSpacing: "-0.02em", color: "var(--pm-text)", lineHeight: 1 }}>
+                <h2 style={{ fontWeight: 700, fontSize: 40, letterSpacing: "-0.025em", color: "var(--pm-text)", lineHeight: 1 }}>
                   One hour. Structured questions.<br />Real output.
                 </h2>
               </div>
@@ -457,9 +455,9 @@ export default function Intro() {
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 40 }}>
               <div>
                 <div className="el">Get started</div>
-                <h2 style={{ fontFamily: "var(--pm-serif)", fontWeight: 300, fontSize: 40, color: "var(--pm-text)", letterSpacing: "-0.02em", lineHeight: 1.1, maxWidth: 520 }}>
+                <h2 style={{ fontWeight: 700, fontSize: 36, color: "var(--pm-text)", letterSpacing: "-0.025em", lineHeight: 1.15, maxWidth: 520 }}>
                   Let's talk about<br />
-                  <em style={{ fontStyle: "italic", color: "var(--pm-gold)" }}>what makes sense.</em>
+                  <span style={{ color: "var(--pm-gold)", fontWeight: 400 }}>what makes sense.</span>
                 </h2>
                 <p style={{ fontSize: 15, color: "var(--pm-muted)", maxWidth: 480, lineHeight: 1.8, fontWeight: 300, marginTop: 20 }}>
                   No pitch. No proposal deck — just a straight conversation about what's broken and whether we can help.
@@ -467,7 +465,7 @@ export default function Intro() {
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 12, alignItems: "flex-start" }}>
                 <button className="bp" onClick={book}>Book a session</button>
-                <a href="/processmind/" className="bg" style={{ textAlign: "center" }}>See the full site</a>
+                <a href="#/" className="bg" style={{ textAlign: "center" }}>See the full site</a>
               </div>
             </div>
           </Reveal>
@@ -479,13 +477,13 @@ export default function Intro() {
         <div style={{ maxWidth: 1080, margin: "0 auto", padding: "28px 48px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 16 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <div style={{ width: 24, height: 24, borderRadius: "50%", background: "var(--pm-bg)", border: "1px solid var(--pm-gold)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <span style={{ fontFamily: "Georgia, serif", fontSize: 7, fontWeight: 700, color: "var(--pm-text)" }}>mws</span>
+              <span style={{ fontFamily: "Georgia, serif", fontSize: 7, fontWeight: 700, color: "var(--pm-text)" }}>PM</span>
             </div>
-            <span style={{ fontFamily: "var(--pm-serif)", fontWeight: 600, fontSize: 14, color: "var(--pm-text)", letterSpacing: "0.03em" }}>ProcessMind LLC</span>
-            <span style={{ fontSize: 11, color: "var(--pm-muted)", fontWeight: 300, marginLeft: 8, fontFamily: "var(--pm-body)" }}>a mysterwolf studios company</span>
+            <span style={{ fontSize: 13, fontWeight: 600, color: "var(--pm-text)", letterSpacing: "0.04em", textTransform: "uppercase" }}>ProcessMind LLC</span>
+            <span style={{ fontSize: 11, color: "var(--pm-muted)", marginLeft: 6 }}>· theprocessmind.com</span>
           </div>
           <div style={{ display: "flex", gap: 28 }}>
-            <a href="/processmind/" className="nb">Full site</a>
+            <a href="#/" className="nb">Full site</a>
           </div>
           <div style={{ fontSize: 10, color: "var(--pm-muted)", fontFamily: "var(--pm-mono)", letterSpacing: "0.08em" }}>
             © 2026 — Every broken process has a solution.
